@@ -16,7 +16,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#171c15;--fg:#e8eee4;--card:#232a20;--line:#46543f;--ac:#7fae6f}}
 body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;max-width:520px;margin:auto}
 h1{font-size:1.3rem}
-canvas{width:100%;border-radius:8px;touch-action:none}
+canvas{display:block;max-width:100%;max-height:55vh;margin:auto;border-radius:8px}
 label{display:block;margin:10px 0 4px}
 input,select,button{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 input[type=color]{height:44px;padding:4px}
@@ -27,7 +27,7 @@ button{background:var(--ac);color:#fff;margin-top:12px;border:0}
 <h1>Creador de placas</h1>
 <p id="st" style="font-weight:bold">⚠ La app no está activa: este visor bloquea JavaScript.</p>
 <canvas id="c" width="1080" height="1920"></canvas>
-<p>Arrastrá una foto en la imagen para encuadrarla.</p>
+<p><b>Completá los datos debajo de esta imagen.</b> Arrastrá una foto en la imagen para encuadrarla.</p>
 <div id="f"></div>
 <button id="save">Guardar imagen</button>
 <button id="share">Compartir</button>
@@ -44,7 +44,7 @@ const P=[0,1,2].map(()=>({img:null,z:1,dx:0,dy:0}));
 function field(label,el){const l=document.createElement('label');l.textContent=label;l.append(el);$('f').append(l);return el}
 ['Foto principal','Foto redonda izquierda','Foto redonda derecha'].forEach((n,k)=>{
  const a=document.createElement('input');a.type='file';a.accept='image/*';field(n,a);
- a.onchange=()=>{const file=a.files[0];if(!file)return;const im=new Image();im.onload=()=>{Object.assign(P[k],{img:im,z:1,dx:0,dy:0});draw()};im.src=URL.createObjectURL(file)};
+ a.onchange=()=>{const file=a.files[0];if(!file)return;const im=new Image();im.onload=()=>{Object.assign(P[k],{img:im,z:1,dx:0,dy:0});c.style.touchAction='none';draw()};im.src=URL.createObjectURL(file)};
  const z=document.createElement('input');z.type='range';z.min=1;z.max=3;z.step=.05;z.value=1;z.setAttribute('aria-label','Zoom de '+n);$('f').append(z);
  z.oninput=()=>{P[k].z=+z.value;draw()};
 });
